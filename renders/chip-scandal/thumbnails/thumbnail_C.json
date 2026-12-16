@@ -1,0 +1,15 @@
+{
+  "concept_name": "Typographic Shock Frame",
+  "style_direction": "bold typographic glitch, minimal",
+  "headline_text": "THE CHIP SCANDAL",
+  "subtext": "ONE AFFAIR. TWO GOVERNMENTS.",
+  "visual_elements": ["huge red serif title with glitch slice", "faint board texture", "thin mono subline"],
+  "subject_description": "pure typographic frame on dark board, no people",
+  "color_palette": ["#14120c", "#f2eee4", "#d0312d"],
+  "emotional_tone": "alarm",
+  "focal_point": "the giant red glitched title",
+  "composition_notes": "centered stack, generous negative space, title fills 80 percent width",
+  "text_placement": "red serif all-caps centered, two lines, sliced glitch bands",
+  "contrast_and_readability_notes": "maximum figure-ground contrast; no fine detail to lose at thumbnail scale",
+  "best_for_platform": "YouTube Shorts feed"
+}

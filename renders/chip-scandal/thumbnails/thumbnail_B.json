@@ -1,0 +1,15 @@
+{
+  "concept_name": "The Smuggled Chips",
+  "style_direction": "archival evidence flat-lay, cold clinical",
+  "headline_text": "4.8B IN CHIPS",
+  "subtext": "FOUND IN CRATES",
+  "visual_elements": ["GPU accelerator flat-lay", "sealed server crates", "red wobble circle and route dashes"],
+  "subject_description": "top-down archival photo of a server crate stack with one open empty crate, red evidence circle around it",
+  "color_palette": ["#2a2618", "#d8ceb8", "#d0312d"],
+  "emotional_tone": "suspicion",
+  "focal_point": "the open empty crate inside the red circle",
+  "composition_notes": "crates fill lower half, route dashes imply movement out of frame, headline upper third",
+  "text_placement": "mono stamp-style headline upper-left, red boxed",
+  "contrast_and_readability_notes": "bright paper crates against dark board; red circle guides the eye at small sizes",
+  "best_for_platform": "YouTube search browse"
+}
