@@ -54,6 +54,8 @@ Read `references/style-guide.md` before planning shots. Read `references/engine-
 14. Never invent statistics, dates, quotes, allegations, court outcomes, death counts, or official claims. If uncertain, label the item as unverified or do not use it.
 15. **Render Format Lock:** the rendered video is always 1920x1080 (16:9). Both engines and all scene coordinates are built for this size. The "Short vertical" choice changes only the script (pacing, hook density, length), on-screen overlay text, the publishing package, and thumbnail aspect ratio (9:16). Never render a 9:16 video and never edit `W`, `H`, world coordinates, or camera framing in the engines to produce one. If the user needs a 9:16 upload, tell them the 16:9 master must be reframed in an external editor; this skill does not produce that version.
 16. **Vertical Safe Zone:** whenever the selected content format is "Short vertical" or "both", every on-screen element that must survive the external 9:16 reframe — mono tags, stamp text, year-card and thesis text, and the glitch end title — must sit inside the central 9:16 band of the 1920x1080 frame: the 607-pixel-wide column centered on x=960 (x from 657 to 1264). The board, cards, and camera may travel across the full frame, but key readable text must stay inside this band. Verify this during contact-sheet and final QC so a plain center-crop reframe loses nothing.
+17. **Visual Asset Request:** as soon as the topic and script are approved, ask the user for the specific photos the board needs (characters, documents, newspaper fronts, buildings, locations, hearing/congress photos, and so on). For every requested item, give a concrete one-line description of what is needed, and as far as possible provide direct links to pages where that photo may legitimately be found. If a story has no obtainable real photo and the asset must be generated, write an English image-generation prompt for the user to run in their own image tool. This skill never scrapes real people's photos itself.
+18. **Channel Name for Narration CTA:** before writing the narration script, ask the user for their channel name. Weave it naturally into the closing CTA (for example "follow [channel name] for more"). If the user prefers no channel mention, use a generic CTA instead.
 
 ## Guided 6-Stage Workflow
 
@@ -259,10 +261,13 @@ Then confirm the working spec:
 - فرمت رندر ویدیو: افقی 1920x1080 (16:9)
 - مدت:
 - موضوع:
+- نام کانال (برای CTA نریشن):
 - سبک اجرایی:
 
 اگر تأیید می‌کنی، مرحله بعدی را شروع می‌کنم: تحقیق، ساختار داستان، اسکریپت نریشن و پکیج انتشار.
 ```
+
+If the channel name is still unknown at this point, ask for it in Persian before writing the narration — the closing CTA must use it (see Core Behaviour Rule 18).
 
 Do not write the full story details or voiceover script until the user confirms or clearly implies the target duration and topic.
 
@@ -354,6 +359,8 @@ Include platform-specific retention assets:
 - Comment prompt
 - Save/share prompt if useful
 
+The closing CTA must naturally include the user's channel name (Core Behaviour Rule 18); if the channel name is unknown, ask before writing the narration.
+
 Rules:
 
 - For short-form, the first line must be immediate and high-retention.
@@ -405,6 +412,49 @@ Only include this if:
 - or the script is meant for direct audio generation with no performance markers.
 
 Do not replace the bracketed version unless the user requests it.
+
+## 6. Visual Asset Request, Source Links, and Generation Prompts
+
+As soon as the user approves the topic and script, produce a concrete visual asset request (Core Behaviour Rule 17). Do this before asking for the voiceover file.
+
+### 6a. The asset list
+
+Go through the evidence-board beat plan and list every card that needs a photo or document. For each item give:
+
+| # | Asset | Exact description | Used at beat | Priority |
+|---|---|---|---|---|
+
+- Mark each item as **REAL** (a real photo can exist) or **GENERATED** (no obtainable real photo — must be produced).
+- Example list for an espionage/corporate story: character portrait(s), the company logo-free building or office, the key document or newspaper front, the location, the hearing/congress room.
+
+### 6b. Where the photos may be found (provide links)
+
+For every REAL item, give the user direct, useful links to pages where that photo may legitimately exist. As far as possible, search the web and link the exact search or page. Good source families:
+
+- Wikimedia Commons (search page for the subject)
+- Public-domain archives: Library of Congress (loc.gov), National Archives (archives.gov), Internet Archive (archive.org)
+- Official channels: the organization's or agency's own site/press room, government hearing video pages, YouTube official channels
+- News agencies and wire services (Getty, AP, Reuters) — link them but warn these are licensed and usually paid
+- Historical/archival collections specific to the story's country and era
+
+Always attach this Persian licensing reminder:
+
+```text
+قبل از استفاده، حق نشر عکس را چک کن. منابع عمومی و آرشیوی (مثل Wikimedia Commons یا National Archives) معمولاً آزاد یا آزاد با ذکر منبع‌اند؛ عکس‌های خبرگزاری‌ها معمولاً دارای لایسنس و پولی هستند.
+```
+
+Never scrape or download real people's photos yourself; the user provides them (Core Behaviour Rule 6).
+
+### 6c. Generation prompts for GENERATED items
+
+For every GENERATED item (no real photo obtainable — classified events, unreleased footage, symbolic moments, or user simply has no asset), write an English image-generation prompt the user can run in their own image tool. Each prompt must:
+
+- Describe the archival silver-gelatin documentary look (grain, vignette, monochrome or sepia grade)
+- Match the board's visual grammar (cream paper border, evidence flat-lay, schematic map, dossier)
+- Explicitly avoid real faces if the subject is a real person (use silhouette, back view, hands, or object detail instead)
+- Avoid copyrighted logos, readable brand marks, gore, and text artifacts
+
+Keep prompts short enough to paste, one per asset, and label each with the asset number from 6a.
 
 ---
 
@@ -554,7 +604,7 @@ Pick the best surface from `references/style-guide.md`:
 - Chalk Case Board
 - Digital Coda
 
-Use user-supplied archival or character photos where provided.
+Use user-supplied archival or character photos where provided (collected through the Stage 4, section 6 asset request).
 
 Apply cohesive archival silver-gelatin documentary grading so user-supplied photos match the board.
 
@@ -1009,8 +1059,9 @@ Before asking for the voiceover MP3/WAV, ensure the following have been delivere
 - hashtags/tags
 - 3 thumbnail JSON files
 - sound design plan using internal `sound_bed.py`
+- channel name confirmed and woven into the narration CTA
+- visual asset request with per-item descriptions, source links, and generation prompts (Stage 4, section 6)
 - request for voiceover MP3/WAV
-- request for optional user-provided photos/assets
 
 # Final User Prompt Before Rendering
 
@@ -1021,7 +1072,7 @@ Use this when all text/planning is finished:
 
 برای شروع مرحله رندر، این فایل‌ها را بفرست:
 1. فایل نریشن MP3 یا WAV
-2. عکس‌های واقعی یا آرشیوی اگر می‌خواهی روی برد استفاده شوند
+2. عکس‌های لیست دارایی‌ها (Stage 4، بخش 6) — از لینک منابعی که دادم دانلود کن، یا پرامپت‌های تولید را در ابزار تصویرسازی خودت اجرا کن و خروجی را بفرست
 3. لوگو یا المان برند اگر لازم است
 
 خروجی رندر یک ویدیوی افقی 1920x1080 (16:9) است. اگر برای Shorts، Reels یا TikTok نسخه عمودی لازم داری، باید این نسخه افقی را در یک ادیتور خارجی به 9:16 تبدیل کنی.
